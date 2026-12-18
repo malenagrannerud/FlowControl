@@ -7,11 +7,12 @@ public class Program
         bool loop = true;
 
         do {
-            Console.WriteLine("\nEnter a number to navigate: ");
+            Console.WriteLine("\n\nEnter a nr ");
             Console.WriteLine("[0] - Exit program ");
             Console.WriteLine("[1] - Check discount");
 			Console.WriteLine("[2] - Check group discount");
             Console.WriteLine("[3] - Repeat X 10 ");
+			Console.WriteLine("[4] - Split ");
 
             string input = Console.ReadLine();
 
@@ -30,14 +31,15 @@ public class Program
                     break;
 
                 case "3":
-                    splitSentence();
+                    PrintTimesTen(); 
                     break;
 
                 case "4":
+					SplitASentence();
                     break;
 
                 default:
-                    Console.WriteLine("Enter a correct input: [0] [1]  or [2]  ");
+                    Console.WriteLine("Enter a correct input: [0], [1], [2], [3] or [4] ");
                     break;
             }
         }
@@ -81,7 +83,30 @@ public class Program
 		Console.WriteLine( $"Total cost: {totalCost}" );
 	}
 	
+	public static void PrintTimesTen(){
+		Console.Write("Enter a string: ");
+		
+		string input = Console.ReadLine(); 
+		
+		for (int i = 0; i < 10; i++){
+			Console.Write(input); 	
+		}
+    }
 	
-    public static void splitSentence(){
+	
+    public static void SplitASentence(){
+		
+
+    }
+	
+	
+	public static void PrintASplitSentence(){
+		Console.Write("Enter a sentence: ");
+		
+		
+		var input = Console.ReadLine(); 
+		
+		
+		
     }
 }
