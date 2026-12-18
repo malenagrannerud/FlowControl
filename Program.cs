@@ -10,7 +10,8 @@ public class Program
             Console.WriteLine("\nEnter a number to navigate: ");
             Console.WriteLine("[0] - Exit program ");
             Console.WriteLine("[1] - Check discount");
-            Console.WriteLine("[2] - Repeat X 10 ");
+			Console.WriteLine("[2] - Check group discount");
+            Console.WriteLine("[3] - Repeat X 10 ");
 
             string input = Console.ReadLine();
 
@@ -53,26 +54,34 @@ public class Program
 	
 	public static void PrintPrice(){
 		Console.Write("Enter age: ");
-		int input = int.Parse(Console.ReadLine());
+		int inputAge = int.Parse(Console.ReadLine());
 		
-		Console.Write("Enter age: ", PriceCalculator(input) );
+		if ( inputAge < 19 ) 
+			Console.Write("Ungdomspris: 80 kr" );
+		else if ( inputAge > 64) 
+			Console.Write("Pensionärspris: 90 kr ");
+		else 
+			Console.Write("Standardpris: 120 kr" );
     }
 	
 	public static void PrintGroupPrice(){
 		
-		Console.Write("Enter nr of persons: ");
-		int nrPersons = int.Parse(Console.ReadLine());
+		Console.Write("Enter group size: ");
+		int size = int.Parse(Console.ReadLine());
 		
-		int totalPrice = 0; 
+		int totalCost = 0; 
 		
 		
 		Console.Write("Enter age for person nr: ");
-		for (int i = 1; i < nrPersons + 1; i++){
+		for (int i = 1; i < size + 1; i++){
 			Console.Write(" ", i ,": ");
 			int age = int.Parse(Console.ReadLine());
 			
-			totalPrice = totalPrice + PriceCalculator(age); 
+			totalCost = totalCost + PriceCalculator(age); 
 		}
+		Console.WriteLine("Nr of persons: ", size );
+		Console.WriteLine("Total cost: ", totalCost );
+		
 	}
 	
 	
