@@ -25,6 +25,7 @@ public class Program
                     break;
 
                 case "2":
+					PrintGroupPrice(); 
                     break;
 
                 case "3":
@@ -43,9 +44,9 @@ public class Program
 		Console.Write("  ... bye");
     }
 
-    public static int PriceCalculator( int input){
-		if (input < 19 ) return 80; 
-		else if (input > 64) return 90;  
+    public static int PriceCalculator(int inputAge){
+		if (inputAge < 19 ) return 80; 
+		else if ( inputAge > 64) return 90;  
 		else return 120; 
     }
 	
@@ -57,7 +58,7 @@ public class Program
 		Console.Write("Enter age: ", PriceCalculator(input) );
     }
 	
-	public static int TotalPriceCalculator(){
+	public static void PrintGroupPrice(){
 		
 		Console.Write("Enter nr of persons: ");
 		int nrPersons = int.Parse(Console.ReadLine());
@@ -72,11 +73,9 @@ public class Program
 			
 			totalPrice = totalPrice + PriceCalculator(age); 
 		}
-		return totalPrice; 
 	}
 	
 	
-
     public static void splitSentence(){
     }
 }
