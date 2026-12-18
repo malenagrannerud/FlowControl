@@ -71,17 +71,14 @@ public class Program
 		
 		int totalCost = 0; 
 		
-		
-		Console.Write("Enter age for person nr: ");
 		for (int i = 1; i < size + 1; i++){
-			Console.Write(" ", i ,": ");
+			Console.Write( $"Enter age for person nr {i}: ");
 			int age = int.Parse(Console.ReadLine());
 			
 			totalCost = totalCost + PriceCalculator(age); 
 		}
-		Console.WriteLine("Nr of persons: ", size );
-		Console.WriteLine("Total cost: ", totalCost );
-		
+		Console.WriteLine( $"Nr of persons: {size}" );
+		Console.WriteLine( $"Total cost: {totalCost}" );
 	}
 	
 	
