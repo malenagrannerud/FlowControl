@@ -1,9 +1,8 @@
 using System;
 
-public class Program
-{
-    public static void Main()
-    {
+public class Program{
+	
+    public static void Main(){
         bool loop = true;
 
         do {
@@ -11,8 +10,8 @@ public class Program
             Console.WriteLine("[0] - Exit program ");
             Console.WriteLine("[1] - Check discount");
 			Console.WriteLine("[2] - Check group discount");
-            Console.WriteLine("[3] - Repeat X 10 ");
-			Console.WriteLine("[4] - Split ");
+            Console.WriteLine("[3] - Repeat a sentence X 10 ");
+			Console.WriteLine("[4] - Print the 3rd word in a sentence ");
 
             string input = Console.ReadLine();
 
@@ -35,7 +34,7 @@ public class Program
                     break;
 
                 case "4":
-					SplitASentence();
+					PrintASplitSentence(); 
                     break;
 
                 default:
@@ -57,8 +56,9 @@ public class Program
 	public static void PrintPrice(){
 		Console.Write("Enter age: ");
 		int inputAge = int.Parse(Console.ReadLine());
-		
-		if ( inputAge < 19 ) 
+		if ( inputAge < 5 ) 
+			Console.Write("Gratis: 0 kr" );
+		else if ( inputAge < 19 ) 
 			Console.Write("Ungdomspris: 80 kr" );
 		else if ( inputAge > 64) 
 			Console.Write("Pensionärspris: 90 kr ");
@@ -77,7 +77,7 @@ public class Program
 			Console.Write( $"Enter age for person nr {i}: ");
 			int age = int.Parse(Console.ReadLine());
 			
-			totalCost = totalCost + PriceCalculator(age); 
+			totalCost =  totalCost +  PriceCalculator(age); 
 		}
 		Console.WriteLine( $"Nr of persons: {size}" );
 		Console.WriteLine( $"Total cost: {totalCost}" );
@@ -92,21 +92,26 @@ public class Program
 			Console.Write(input); 	
 		}
     }
-	
-	
-    public static void SplitASentence(){
 		
-
-    }
-	
+	 public static string SplitASentence(string input){
+		string[] substrings = input.Split(' ');
+		return substrings[2]; 
+	}
 	
 	public static void PrintASplitSentence(){
-		Console.Write("Enter a sentence: ");
+		 
+		string[] substrings; 
+		bool run = true;
 		
-		
-		var input = Console.ReadLine(); 
-		
-		
-		
+		while (run){
+			Console.WriteLine("Enter a sentence, minimum three words: ");
+			var input = Console.ReadLine();
+			substrings = input.Split(' ');
+				if (substrings.Length > 2) {
+					Console.Write(SplitASentence(input));
+					run = false; 
+				}
+		}	
     }
 }
+
