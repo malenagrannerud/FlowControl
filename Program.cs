@@ -38,7 +38,7 @@ public class Program{
                     break;
 
                 default:
-                    Console.WriteLine("Enter a correct input: [0], [1], [2], [3] or [4] ");
+                    Console.WriteLine($"You entered {input}. Enter a correct input: [0], [1], [2], [3] or [4]");
                     break;
             }
         }
