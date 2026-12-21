@@ -47,8 +47,8 @@ public class Program{
     }
 
     public static int PriceCalculator(int inputAge){
-		if (inputAge < 19 ) return 80; 
-		else if ( inputAge > 64) return 90;  
+		if (inputAge < 20 ) return 80; 
+		else if ( inputAge >= 64) return 90;  
 		else return 120; 
     }
 	
@@ -60,7 +60,7 @@ public class Program{
 			Console.Write("Gratis: 0 kr" );
 		else if ( inputAge < 19 ) 
 			Console.Write("Ungdomspris: 80 kr" );
-		else if ( inputAge > 64) 
+		else if ( inputAge >= 64) 
 			Console.Write("Pensionärspris: 90 kr ");
 		else 
 			Console.Write("Standardpris: 120 kr" );
